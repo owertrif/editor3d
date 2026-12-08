@@ -154,22 +154,10 @@ int main(){
     framebuffer_shader.setInt("screenTexture", 0);
 
     fs::path parentDir = fs::current_path();
-    fs::path modelPath = parentDir / "Resources" / "models" / "crow" / "scene.gltf";
-    fs::path modelPath1 = parentDir / "Resources" / "models" / "sword" / "scene.gltf";
 
     std::vector<Model> models;
-    models.push_back(Model(modelPath.string().c_str(), "Crow"));
-    models.push_back(Model(modelPath1.string().c_str(), "Sword"));
 
-    fs::path facesCubemap[6] =
-    {
-        parentDir / "Resources" / "models" / "skybox" / "right.png",
-        parentDir / "Resources" / "models" / "skybox" / "left.png",
-        parentDir / "Resources" / "models" / "skybox" / "top.png",
-        parentDir / "Resources" / "models" / "skybox" / "bottom.png",
-        parentDir / "Resources" / "models" / "skybox" / "front.png",
-        parentDir / "Resources" / "models" / "skybox" / "back.png"
-    };
+    fs::path facesCubemap[6];
 
     Scene scene1(models, facesCubemap);
 
@@ -292,9 +280,6 @@ int main(){
                 }
                 n++;
             }
-
-            std::string temp_name = std::to_string(n) + " " + scene1.GetSkybox().Name;
-            ImGui::Button(temp_name.c_str());
 
             ImGui::End();
         }

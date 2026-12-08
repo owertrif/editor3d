@@ -2,22 +2,16 @@
 
 Scene::Scene(std::vector<Model> models, const fs::path facesCubemap[]) {
 	this->models = models;
-	this->skybox = new  Skybox(facesCubemap);
-	skybox->Name = "Default_skybox";
 }
 
 Scene::~Scene()
 {
-	delete skybox;
+	
 }
 
 void Scene::Draw(Shader& shader, Shader& outlining_shader, Shader& skybox_shader, Camera& camera) {
 	
-	if (skybox != NULL) {
-		glDepthFunc(GL_LEQUAL);
-		skybox->Draw(skybox_shader, camera);
-		glDepthFunc(GL_LESS);
-	}
+	
 
 	glEnable(GL_STENCIL_TEST);
 	glClear(GL_STENCIL_BUFFER_BIT);

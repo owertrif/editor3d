@@ -22,7 +22,7 @@ set(SOURCES
     Textures/texture.cpp
     Camera/Camera.cpp
     Mesh/Mesh.cpp
-    Mesh/SkyBox/Skybox.cpp
+    Skybox/Skybox.cpp
     Model/Model.cpp
     Scene/Scene.cpp
 
@@ -57,7 +57,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/Textures
     ${CMAKE_SOURCE_DIR}/Camera
     ${CMAKE_SOURCE_DIR}/Mesh
-    ${CMAKE_SOURCE_DIR}/Mesh/SkyBox
+    ${CMAKE_SOURCE_DIR}/Skybox
     ${CMAKE_SOURCE_DIR}/json
     ${CMAKE_SOURCE_DIR}/Model
     ${CMAKE_SOURCE_DIR}/Scene

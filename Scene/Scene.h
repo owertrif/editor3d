@@ -2,7 +2,7 @@
 #define SCENE_H
 
 #include <Model.h>
-#include <Skybox.h>
+#include <Skybox.hpp>
 
 class Scene {
 public:
